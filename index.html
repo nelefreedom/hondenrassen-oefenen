@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>Hondenrassen oefenen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Eén smalle kolom: kop met voortgang, dan menu of oefenkaart. Rustig, groen als in een keuringsring. */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#16201B; --muted:#5D6862; --line:#DCE2DD;
+  --accent:#1E5A44; --accent-ink:#FFFFFF; --accent-soft:#E3EEE8;
+  --good:#257A4A; --good-soft:#E2F2E8; --bad:#B0281F; --bad-soft:#FBE7E5;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1412; --surface:#171E1B; --ink:#E6ECE8; --muted:#9AA6A0; --line:#2A3430;
+  --accent:#6FC39D; --accent-ink:#0C1A14; --accent-soft:#1D2D26;
+  --good:#64CB8F; --good-soft:#16291F; --bad:#F28B80; --bad-soft:#331B19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1412; --surface:#171E1B; --ink:#E6ECE8; --muted:#9AA6A0; --line:#2A3430;
+  --accent:#6FC39D; --accent-ink:#0C1A14; --accent-soft:#1D2D26;
+  --good:#64CB8F; --good-soft:#16291F; --bad:#F28B80; --bad-soft:#331B19; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:680px;margin:0 auto}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 12px;border-bottom:1px solid var(--line);margin-bottom:20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.count{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:14px}
+.count b{color:var(--ink)}
+.track{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}
+.track i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+
+.seg-wrap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:22px 0}
+.lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:3px;gap:3px;min-width:0}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:7px;font-weight:500;font-size:15px;min-width:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+.start{width:100%;border:0;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;font-size:20px;padding:16px;border-radius:var(--r)}
+.intro h1{font-size:26px}
+.intro ol{margin:10px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:2px}
+#view-menu .start{margin-top:22px}
+.groups{list-style:none;margin:18px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.groups li+li{border-top:1px solid var(--line)}
+.g{display:grid;grid-template-columns:24px 28px 1fr auto;gap:10px;align-items:center;width:100%;border:0;background:none;padding:12px 14px;text-align:left}
+.box{width:20px;height:20px;border-radius:5px;border:2px solid var(--line);display:grid;place-items:center}
+.g[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent)}
+.g[aria-pressed="true"] .box::after{content:"";width:9px;height:5px;border:2px solid var(--accent-ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.g .n{font-family:var(--display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.g .name{min-width:0;font-weight:500}
+.g .p{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.mini{width:44px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+.g[aria-pressed="false"] .name,.g[aria-pressed="false"] .n{opacity:.5}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.link{border:0;background:none;color:var(--muted);font-size:14px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.confirm{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.small{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:14px}
+.small.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.saved{font-size:13px;color:var(--muted)}
+
+.photo{aspect-ratio:3/2;max-width:100%;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:contain}
+.given{font-family:var(--display);font-weight:700;font-size:22px;margin-top:14px}
+.q{margin-top:18px}
+.q h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:13px 12px;text-align:left;font-weight:500;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.opt .k{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px;min-width:12px}
+.opt .t{min-width:0}
+.opt .t small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.dim{opacity:.45}
+.type{display:flex;gap:8px}
+.type input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink)}
+.type input.right{border-color:var(--good);background:var(--good-soft)}
+.type input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.go{border:0;background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:0 18px;font-weight:600}
+.fb{margin-top:18px;border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fb.ok{background:var(--good-soft);border:1px solid var(--good)}
+.fb.no{background:var(--bad-soft);border:1px solid var(--bad)}
+.fb .v{font-family:var(--display);font-weight:800;font-size:18px}
+.fb.ok .v{color:var(--good)} .fb.no .v{color:var(--bad)}
+.fb .a{min-width:0;flex:1}
+.fb .a div:last-child{font-size:14px;color:var(--muted)}
+.next{border:0;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:12px 20px;font-weight:600}
+.topq{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px}
+.left{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.done{text-align:center;padding:30px 0 10px}
+.done h1{font-size:40px}
+.done .stat{font-size:17px;color:var(--muted);margin:8px 0 28px;font-variant-numeric:tabular-nums}
+.done .btns{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.ghost{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;font-weight:600}
+.hard{margin-top:28px;text-align:left}
+.hard ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.hard li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px;font-weight:500}
+.hard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hard span{display:block;padding:7px 9px}
+@media (max-width:440px){.opts{grid-template-columns:1fr}.seg-wrap{grid-template-columns:1fr;gap:6px}.g{grid-template-columns:22px 24px 1fr auto;padding:11px 12px}.mini{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <div class="bar-row">
+      <button class="brand" id="home" type="button" aria-label="Naar het menu">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="9" rx="2.2" ry="2.8"/><path d="M12.2 11c-3 0-6 3.6-6 6.6 0 2 1.6 2.6 3 2.4 1.2-.2 2-.8 3-.8s1.8.6 3 .8c1.4.2 3-.4 3-2.4 0-3-3-6.6-6-6.6z"/></svg>
+        Hondenrassen
+      </button>
+      <span class="count" id="count"><b>0</b> / 53</span>
+    </div>
+    <div class="track"><i id="track"></i></div>
+  </header>
+
+  <main id="view-menu">
+    <div class="intro">
+      <h1>Oefenen per rasgroep</h1>
+      <ol>
+        <li>Vink de rasgroepen aan die je wilt oefenen.</li>
+        <li>Druk op de groene knop.</li>
+      </ol>
+    </div>
+    <ul class="groups" id="groups"></ul>
+    <div class="foot">
+      <button class="link" id="all" type="button">Alles uitvinken</button>
+      <div id="reset-area"><button class="link" id="reset" type="button">Opnieuw beginnen</button></div>
+    </div>
+    <button class="start" id="start" type="button">Start</button>
+  </main>
+
+  <main id="view-quiz" hidden>
+    <div class="topq"><span class="left" id="left"></span><button class="link" id="menu" type="button">Menu</button></div>
+    <div class="photo"><img id="img" alt=""></div>
+    <div class="given" id="given" hidden></div>
+    <section class="q" id="q-ras">
+      <h2>Welk ras?</h2>
+      <div class="opts" id="ras-opts"></div>
+    </section>
+    <section class="q" id="q-groep">
+      <h2>Rasgroep</h2>
+      <div class="opts" id="groep-opts"></div>
+    </section>
+    <div class="fb" id="fb" hidden>
+      <div class="a"><div class="v" id="fb-v"></div><div id="fb-name"></div><div id="fb-group"></div></div>
+      <button class="next" id="next" type="button">Verder ↵</button>
+    </div>
+  </main>
+
+  <main id="view-done" hidden>
+    <div class="done">
+      <h1>Klaar</h1>
+      <p class="stat" id="done-stat"></p>
+      <div class="btns">
+        <button class="start" id="again" type="button">Nog een keer</button>
+        <button class="ghost" id="back" type="button">Menu</button>
+      </div>
+    </div>
+    <div class="hard" id="hard" hidden>
+      <span class="lbl">Vaakst fout</span>
+      <ul id="hard-list"></ul>
+    </div>
+  </main>
+</div>
+
+<script>
+const GROUPS = {
+  1:"Herdershonden en veedrijvers",
+  2:"Pinschers en Schnauzers, Molossers en Sennenhonden",
+  3:"Terriërs",
+  4:"Dashonden",
+  5:"Spitsen en oertypen",
+  6:"Lopende honden en zweethonden",
+  7:"Voorstaande honden",
+  8:"Retrievers, waterhonden en spaniels",
+  9:"Gezelschapshonden",
+  10:"Windhonden"
+};
+const DOGS = [
+  [1,"Border Collie",1],[2,"Belgische Herdershond, Mechelse",1,["mechelse herder","mechelse herdershond","mechelaar"]],[3,"Nederlandse Schapendoes",1,["schapendoes"]],
+  [4,"Duitse Herdershond (stokhaar)",1,["duitse herder stokhaar"]],[5,"Duitse Herdershond (langstokhaar)",1,["duitse herder langstokhaar"]],
+  [6,"Dobermann",2],[7,"Berner Sennenhond",2],[8,"Engelse Bulldog",2],[9,"Duitse Dog",2],[10,"Bordeaux Dog",2,["bordeauxdog","dogue de bordeaux"]],
+  [11,"Boxer",2],[12,"Riesenschnauzer",2],[13,"Rottweiler",2],
+  [14,"Jack Russel Terriër",3,["jack russell terrier"]],[15,"Staffordshire Bull Terriër",3],[16,"American Staffordshire Terriër",3],
+  [17,"West Highland White Terriër",3],[18,"Bull Terriër",3,["bullterrier"]],[19,"Yorkshire Terriër",3],
+  [20,"Dashond langhaar",4],[21,"Dashond ruwhaar",4],[22,"Dashond korthaar",4],
+  [23,"Siberian Husky",5],[24,"Akita",5],[25,"Samojeed",5],[26,"Dwergkeeshond",5],[27,"Chow Chow",5,["chowchow"]],[28,"Kleine keeshond",5],
+  [29,"Beagle",6],[30,"Dalmatische Hond",6],[31,"Rhodesian Ridgeback",6],
+  [32,"Weimaraner langhaar",7],[33,"Heidewachtel",7],[34,"Duitse Staande Hond langhaar",7],[35,"Stabijhoun",7],
+  [36,"Weimaraner korthaar",7],[37,"Duitse Staande Hond ruwhaar",7],[38,"Duitse Staande Hond korthaar",7],
+  [39,"Golden Retriever",8],[40,"Labrador Retriever",8],[41,"Engelse Cocker Spaniel",8],[42,"Nova Scotia Duck Tolling Retriever",8],
+  [43,"Poedel (grote)",9,["grote poedel"]],[44,"Chihuahua (langhaar)",9],[45,"Poedel (dwerg)",9,["dwergpoedel"]],[46,"Poedel (midden)",9,["middenpoedel"]],
+  [47,"Shih Tzu",9,["shihtzu"]],[48,"Franse Bulldog",9],[49,"Maltezer",9],[50,"Chihuahua (korthaar)",9],
+  [51,"Greyhound",10],[52,"Whippet",10],[53,"Afghaanse Windhond",10]
+].map(([id,name,g,alias])=>({id,name,g,alias:alias||[]}));
+const BY = Object.fromEntries(DOGS.map(d=>[d.id,d]));
+const KEY = "hondenrassen-v1";
+const MODES = ["beide","ras","groep"];
+
+const $ = s => document.getElementById(s);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const emptyProg = () => ({learned:{}, needs:{}, miss:{}, queue:[], round:{n:0, firstOk:0}});
+function fresh(){ return {v:1, t:0, mode:"ras", input:"kiezen", groups:[1,2,3,4,5,6,7,8,9,10], prog:{beide:emptyProg(), ras:emptyProg(), groep:emptyProg()}}; }
+function sane(s){
+  const f = fresh();
+  if(!s || typeof s!=="object" || s.v!==1) return f;
+  const out = {...f, ...s, prog:{...f.prog}};
+  for(const m of MODES){ const p = (s.prog||{})[m]||{}; out.prog[m] = {...emptyProg(), ...p, round:{...emptyProg().round, ...(p.round||{})}}; out.prog[m].queue = (out.prog[m].queue||[]).filter(id=>BY[id]); }
+  out.mode="ras";
+  out.groups = (Array.isArray(out.groups)?out.groups:f.groups).filter(g=>GROUPS[g]);
+  return out;
+}
+
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if(raw) S = sane(JSON.parse(raw)); } catch(e) {}
+
+/* ---- opslaan: direct in de browser, en bij een Claude-account ook in de cloud ---- */
+let cloud = null, cloudChain = Promise.resolve(), cloudTimer = null;
+function save(){
+  S.t = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+  if(cloud){ clearTimeout(cloudTimer); cloudTimer = setTimeout(pushCloud, 700); }
+}
+function pushCloud(){
+  const snap = JSON.parse(JSON.stringify(S));
+  cloudChain = cloudChain.then(()=>cloud.set(snap)).catch(()=>{});
+}
+(async()=>{
+  try{
+    if(!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if(!db || !user) return;
+    const id = await user.id();
+    if(!id) return;
+    const ref = db.collection("data/users/"+id).doc("voortgang");
+    const snap = await Promise.race([ref.get(), new Promise((_,r)=>setTimeout(()=>r("timeout"),10000))]);
+    cloud = ref;
+    const remote = snap.exists ? sane(snap.data()) : null;
+    if(remote && remote.t > S.t){
+      S = remote;
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+      if(!$("view-menu").hidden) renderMenu();
+      else if(!$("view-quiz").hidden && res.ras===undefined) begin();
+      else renderHeader();
+    } else if(S.t > 0 && (!remote || S.t > remote.t)) { pushCloud(); }
+  }catch(e){ cloud = null; }
+})();
+
+/* ---- helpers ---- */
+const P = () => S.prog[S.mode];
+const pool = () => DOGS.filter(d=>S.groups.includes(d.g));
+const learnedIn = (list) => list.filter(d=>P().learned["h"+d.id]).length;
+
+function renderHeader(){
+  const all = pool();
+  const n = learnedIn(all);
+  $("count").innerHTML = "";
+  const b = document.createElement("b"); b.textContent = n;
+  $("count").append(b, " / "+all.length);
+  $("track").style.width = all.length ? (n/all.length*100)+"%" : "0";
+}
+
+function show(view){
+  if(view!=="quiz") clearTimeout(advTimer);
+  for(const v of ["menu","quiz","done"]) $("view-"+v).hidden = v!==view;
+  window.scrollTo(0,0);
+}
+
+/* ---- menu ---- */
+function renderMenu(){
+  show("menu");
+  const ul = $("groups"); ul.innerHTML = "";
+  for(const g of Object.keys(GROUPS).map(Number)){
+    const dogs = DOGS.filter(d=>d.g===g), n = dogs.filter(d=>P().learned["h"+d.id]).length;
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type="button"; b.className="g"; b.setAttribute("aria-pressed", S.groups.includes(g));
+    b.innerHTML = '<span class="box"></span><span class="n"></span><span class="name"></span><span class="p"><span class="mini"><i></i></span><span class="c"></span></span>';
+    b.querySelector(".n").textContent = g;
+    b.querySelector(".name").textContent = GROUPS[g];
+    b.querySelector(".c").textContent = n+"/"+dogs.length;
+    b.querySelector(".mini i").style.width = (n/dogs.length*100)+"%";
+    b.onclick = ()=>{ S.groups = S.groups.includes(g) ? S.groups.filter(x=>x!==g) : [...S.groups,g].sort((a,b)=>a-b); save(); renderMenu(); };
+    li.append(b); ul.append(li);
+  }
+  $("all").textContent = S.groups.length===10 ? "Alles uitvinken" : "Alles aanvinken";
+  const busy = P().queue.some(id=>S.groups.includes(BY[id].g) && !P().learned["h"+id]);
+  const left = pool().length - learnedIn(pool());
+  $("start").textContent = !S.groups.length ? "Kies een groep" : busy ? "Verder" : left ? "Start" : "Alles gekend · opnieuw";
+  $("start").disabled = !S.groups.length;
+  resetArea(false);
+  renderHeader();
+}
+function resetArea(confirming){
+  const a = $("reset-area"); a.innerHTML="";
+  if(!confirming){
+    const b = document.createElement("button"); b.className="link"; b.type="button"; b.textContent="Opnieuw beginnen";
+    b.onclick = ()=>resetArea(true); a.append(b);
+  } else {
+    const w = document.createElement("div"); w.className="confirm";
+    const t = document.createElement("span"); t.textContent="Alle voortgang wissen?";
+    const y = document.createElement("button"); y.type="button"; y.className="small danger"; y.textContent="Wissen";
+    const n = document.createElement("button"); n.type="button"; n.className="small"; n.textContent="Nee";
+    y.onclick = ()=>{ S.prog = fresh().prog; save(); renderMenu(); };
+    n.onclick = ()=>resetArea(false);
+    w.append(t,y,n); a.append(w); n.focus();
+  }
+}
+$("menu").onclick = ()=>renderMenu();
+$("all").onclick = ()=>{ S.groups = S.groups.length===10 ? [] : [1,2,3,4,5,6,7,8,9,10]; save(); renderMenu(); };
+$("home").onclick = ()=>renderMenu();
+$("back").onclick = ()=>renderMenu();
+
+/* ---- oefenen ---- */
+function begin(){
+  const p = P();
+  p.queue = p.queue.filter(id=>S.groups.includes(BY[id].g) && !p.learned["h"+id]);
+  const todo = pool().filter(d=>!p.learned["h"+d.id]);
+  if(!todo.length){ for(const d of pool()){ delete p.learned["h"+d.id]; delete p.needs["h"+d.id]; } }
+  if(!p.queue.length){
+    p.queue = shuffle(pool().filter(d=>!p.learned["h"+d.id]).map(d=>d.id));
+    p.round = {n:0, firstOk:0};
+  } else {
+    const missing = pool().filter(d=>!p.learned["h"+d.id] && !p.queue.includes(d.id)).map(d=>d.id);
+    p.queue.push(...shuffle(missing));
+  }
+  save(); nextCard();
+}
+$("start").onclick = begin;
+$("again").onclick = ()=>{ const p=P(); for(const d of pool()){ delete p.learned["h"+d.id]; delete p.needs["h"+d.id]; } p.queue=[]; begin(); };
+
+let cur = null, res = {}, advTimer = null;
+function nextCard(){
+  clearTimeout(advTimer);
+  const p = P();
+  if(!p.queue.length){ return renderDone(); }
+  show("quiz");
+  cur = BY[p.queue[0]]; res = {};
+  const left = p.queue.length;
+  $("left").textContent = "nog "+left;
+  $("img").src = "img/"+cur.id+".jpg";
+  $("img").alt = "Foto van een hond";
+  if(p.queue[1]) { const im=new Image(); im.src="img/"+p.queue[1]+".jpg"; }
+  $("fb").hidden = true;
+  $("given").hidden = S.mode!=="groep";
+  $("given").textContent = cur.name;
+  $("q-ras").hidden = S.mode==="groep";
+  $("q-groep").hidden = true;
+  if(S.mode==="groep") showGroep();
+  else showRasChoice();
+  renderHeader();
+}
+function showRasChoice(){
+  const same = shuffle(DOGS.filter(d=>d.g===cur.g && d.id!==cur.id)).slice(0,2);
+  const rest = shuffle(DOGS.filter(d=>d.id!==cur.id && !same.includes(d))).slice(0,3-same.length);
+  const opts = shuffle([cur,...same,...rest]);
+  const box = $("ras-opts"); box.innerHTML="";
+  opts.forEach((d,i)=>{
+    const b = document.createElement("button"); b.type="button"; b.className="opt"; b.dataset.id=d.id;
+    const k=document.createElement("span"); k.className="k"; k.textContent=i+1;
+    const t=document.createElement("span"); t.className="t"; t.textContent=d.name;
+    b.append(k,t);
+    b.onclick = ()=>answerRas(d.id===cur.id, b);
+    box.append(b);
+  });
+}
+function answerRas(ok, btn){
+  if(res.ras!==undefined) return;
+  for(const b of $("ras-opts").children){
+    b.disabled=true;
+    if(+b.dataset.id===cur.id) b.classList.add("right");
+    else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
+  }
+  afterRas(ok);
+}
+function afterRas(ok){
+  res.ras = ok;
+  if(S.mode==="beide") showGroep(); else finish();
+}
+function showGroep(){
+  $("q-groep").hidden=false;
+  const box=$("groep-opts"); box.innerHTML="";
+  for(const g of Object.keys(GROUPS).map(Number)){
+    const b=document.createElement("button"); b.type="button"; b.className="opt"; b.dataset.g=g;
+    const k=document.createElement("span"); k.className="k"; k.textContent=g===10?0:g;
+    const t=document.createElement("span"); t.className="t"; t.textContent="Groep "+g;
+    const sm=document.createElement("small"); sm.textContent=GROUPS[g]; t.append(sm);
+    b.append(k,t);
+    b.onclick=()=>answerGroep(g,b);
+    box.append(b);
+  }
+  if(S.mode==="beide") setTimeout(()=>$("q-groep").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"}),60);
+}
+function answerGroep(g,btn){
+  if(res.groep!==undefined) return;
+  for(const b of $("groep-opts").children){
+    b.disabled=true;
+    if(+b.dataset.g===cur.g) b.classList.add("right");
+    else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
+  }
+  res.groep = g===cur.g;
+  finish();
+}
+function finish(){
+  const ok = (res.ras!==false) && (res.groep!==false);
+  const p = P(), k = "h"+cur.id;
+  const at = p.queue.indexOf(cur.id); if(at>=0) p.queue.splice(at,1);
+  p.round.n++;
+  if(ok){
+    if(!p.needs[k]) p.round.firstOk++;
+    if((p.needs[k]||0) > 1){ p.needs[k]--; p.queue.splice(Math.min(p.queue.length,7),0,cur.id); }
+    else { delete p.needs[k]; p.learned[k]=1; }
+  } else {
+    p.needs[k] = 2;
+    p.miss[k] = (p.miss[k]||0)+1;
+    p.queue.splice(Math.min(p.queue.length,3),0,cur.id);
+  }
+  save(); renderHeader();
+  const fb=$("fb"); fb.hidden=false; fb.className="fb "+(ok?"ok":"no");
+  $("fb-v").textContent = ok ? "Goed" : "Fout";
+  $("fb-name").textContent = cur.name;
+  $("fb-group").textContent = "Groep "+cur.g+" · "+GROUPS[cur.g];
+  $("next").focus({preventScroll:true});
+  fb.scrollIntoView({block:"nearest"});
+  if(ok) advTimer = setTimeout(nextCard, 1300);
+}
+$("next").onclick = nextCard;
+
+function renderDone(){
+  show("done");
+  const p = P();
+  const r = p.round;
+  $("done-stat").textContent = r.n ? `${r.firstOk} van ${pool().length} in één keer goed` : "";
+  const hard = Object.entries(p.miss).map(([k,v])=>[+k.slice(1),v]).filter(([id])=>S.groups.includes(BY[id].g)).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("hard").hidden = !hard.length;
+  const ul=$("hard-list"); ul.innerHTML="";
+  for(const [id,n] of hard){
+    const li=document.createElement("li"); const im=document.createElement("img"); im.src="img/"+id+".jpg"; im.alt="";
+    const s=document.createElement("span"); s.textContent=BY[id].name+" · "+n+"×";
+    li.append(im,s); ul.append(li);
+  }
+  renderHeader();
+}
+
+document.addEventListener("keydown", e=>{
+  if($("view-quiz").hidden) return;
+  if(e.target.tagName==="INPUT" && e.key!=="Enter") return;
+  if(e.key==="Enter" && !$("fb").hidden){ e.preventDefault(); nextCard(); return; }
+  const n = e.key==="0" ? 10 : parseInt(e.key,10);
+  if(!n) return;
+  if(!$("q-groep").hidden && res.groep===undefined && (S.mode==="groep" || res.ras!==undefined)){
+    const b=$("groep-opts").children[n-1]; if(b) b.click();
+  } else if(!$("ras-opts").hidden && res.ras===undefined){
+    const b=$("ras-opts").children[n-1]; if(b) b.click();
+  }
+});
+
+if(S.groups.length) begin(); else renderMenu();
+</script>
+
+</body>
+</html>
