@@ -426,8 +426,7 @@ function finish(){
   p.round.n++;
   if(ok){
     if(!p.needs[k]) p.round.firstOk++;
-    if((p.needs[k]||0) > 1){ p.needs[k]--; p.queue.splice(Math.min(p.queue.length,7),0,cur.id); }
-    else { delete p.needs[k]; p.learned[k]=1; }
+    delete p.needs[k]; p.learned[k]=1;
   } else {
     p.needs[k] = 2;
     p.miss[k] = (p.miss[k]||0)+1;
