@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
-<title>Hondenrassen oefenen</title>
+<title>Dieren oefenen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -43,13 +43,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .track{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}
 .track i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
 
-.seg-wrap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:22px 0}
 .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:3px;gap:3px;min-width:0}
-.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:7px;font-weight:500;font-size:15px;min-width:0}
+.seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:7px;font-weight:600;font-size:15px;min-width:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.subjects{margin:0 0 22px}
+.subjects .lbl{display:block;margin-bottom:8px}
 
 .start{width:100%;border:0;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;font-size:20px;padding:16px;border-radius:var(--r)}
+.start:disabled{opacity:.5;cursor:default}
 .intro h1{font-size:26px}
 .intro ol{margin:10px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:2px}
 #view-menu .start{margin-top:22px}
@@ -70,28 +72,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .confirm{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
 .small{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:14px}
 .small.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
-.saved{font-size:13px;color:var(--muted)}
 
 .photo{aspect-ratio:3/2;max-width:100%;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
 .photo img{width:100%;height:100%;object-fit:contain}
-.given{font-family:var(--display);font-weight:700;font-size:22px;margin-top:14px}
+.card{text-align:center;padding:20px}
+.card .animal{font-family:var(--display);font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1.1}
+.card .role{margin-top:10px;font-size:19px;color:var(--muted)}
 .q{margin-top:18px}
 .q h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:13px 12px;text-align:left;font-weight:500;display:flex;gap:10px;align-items:flex-start;min-width:0}
 .opt .k{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px;min-width:12px}
 .opt .t{min-width:0}
-.opt .t small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt:disabled{cursor:default}
 .opt.right{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
 .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .opt.dim{opacity:.45}
-.type{display:flex;gap:8px}
-.type input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink)}
-.type input.right{border-color:var(--good);background:var(--good-soft)}
-.type input.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.go{border:0;background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:0 18px;font-weight:600}
 .fb{margin-top:18px;border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .fb.ok{background:var(--good-soft);border:1px solid var(--good)}
 .fb.no{background:var(--bad-soft);border:1px solid var(--bad)}
@@ -113,7 +110,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hard li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px;font-weight:500}
 .hard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .hard span{display:block;padding:7px 9px}
-@media (max-width:440px){.opts{grid-template-columns:1fr}.seg-wrap{grid-template-columns:1fr;gap:6px}.g{grid-template-columns:22px 24px 1fr auto;padding:11px 12px}.mini{display:none}}
+@media (max-width:440px){.opts{grid-template-columns:1fr}.g{grid-template-columns:22px 24px 1fr auto;padding:11px 12px}.mini{display:none}.seg button{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -124,40 +121,39 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="bar-row">
       <button class="brand" id="home" type="button" aria-label="Naar het menu">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="9" rx="2.2" ry="2.8"/><path d="M12.2 11c-3 0-6 3.6-6 6.6 0 2 1.6 2.6 3 2.4 1.2-.2 2-.8 3-.8s1.8.6 3 .8c1.4.2 3-.4 3-2.4 0-3-3-6.6-6-6.6z"/></svg>
-        Hondenrassen
+        <span id="brand-name">Hondenrassen</span>
       </button>
-      <span class="count" id="count"><b>0</b> / 53</span>
+      <span class="count" id="count"><b>0</b> / 0</span>
     </div>
     <div class="track"><i id="track"></i></div>
   </header>
 
   <main id="view-menu">
+    <nav class="subjects" aria-label="Onderwerp">
+      <span class="lbl">Onderwerp</span>
+      <div class="seg" id="subjects"></div>
+    </nav>
     <div class="intro">
-      <h1>Oefenen per rasgroep</h1>
+      <h1 id="menu-title">Oefenen per rasgroep</h1>
       <ol>
-        <li>Vink de rasgroepen aan die je wilt oefenen.</li>
+        <li id="menu-step">Vink de rasgroepen aan die je wilt oefenen.</li>
         <li>Druk op de groene knop.</li>
       </ol>
     </div>
     <ul class="groups" id="groups"></ul>
     <div class="foot">
       <button class="link" id="all" type="button">Alles uitvinken</button>
-      <div id="reset-area"><button class="link" id="reset" type="button">Opnieuw beginnen</button></div>
+      <div id="reset-area"></div>
     </div>
     <button class="start" id="start" type="button">Start</button>
   </main>
 
   <main id="view-quiz" hidden>
     <div class="topq"><span class="left" id="left"></span><button class="link" id="menu" type="button">Menu</button></div>
-    <div class="photo"><img id="img" alt=""></div>
-    <div class="given" id="given" hidden></div>
-    <section class="q" id="q-ras">
-      <h2>Welk ras?</h2>
-      <div class="opts" id="ras-opts"></div>
-    </section>
-    <section class="q" id="q-groep">
-      <h2>Rasgroep</h2>
-      <div class="opts" id="groep-opts"></div>
+    <div class="photo" id="photo"><img id="img" alt=""><div class="card" id="card" hidden><div class="animal" id="card-animal"></div><div class="role" id="card-role"></div></div></div>
+    <section class="q">
+      <h2 id="q-title">Welk ras?</h2>
+      <div class="opts" id="opts"></div>
     </section>
     <div class="fb" id="fb" hidden>
       <div class="a"><div class="v" id="fb-v"></div><div id="fb-name"></div><div id="fb-group"></div></div>
@@ -182,96 +178,198 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div>
 
 <script>
-const GROUPS = {
-  1:"Herdershonden en veedrijvers",
-  2:"Pinschers en Schnauzers, Molossers en Sennenhonden",
-  3:"Terriërs",
-  4:"Dashonden",
-  5:"Spitsen en oertypen",
-  6:"Lopende honden en zweethonden",
-  7:"Voorstaande honden",
-  8:"Retrievers, waterhonden en spaniels",
-  9:"Gezelschapshonden",
-  10:"Windhonden"
-};
+/* ================= leerstof ================= */
+
 const DOGS = [
-  [1,"Border Collie",1],[2,"Belgische Herdershond, Mechelse",1,["mechelse herder","mechelse herdershond","mechelaar"]],[3,"Nederlandse Schapendoes",1,["schapendoes"]],
-  [4,"Duitse Herdershond (stokhaar)",1,["duitse herder stokhaar"]],[5,"Duitse Herdershond (langstokhaar)",1,["duitse herder langstokhaar"]],
-  [6,"Dobermann",2],[7,"Berner Sennenhond",2],[8,"Engelse Bulldog",2],[9,"Duitse Dog",2],[10,"Bordeaux Dog",2,["bordeauxdog","dogue de bordeaux"]],
+  [1,"Border Collie",1],[2,"Belgische Herdershond, Mechelse",1],[3,"Nederlandse Schapendoes",1],
+  [4,"Duitse Herdershond (stokhaar)",1],[5,"Duitse Herdershond (langstokhaar)",1],
+  [6,"Dobermann",2],[7,"Berner Sennenhond",2],[8,"Engelse Bulldog",2],[9,"Duitse Dog",2],[10,"Bordeaux Dog",2],
   [11,"Boxer",2],[12,"Riesenschnauzer",2],[13,"Rottweiler",2],
-  [14,"Jack Russel Terriër",3,["jack russell terrier"]],[15,"Staffordshire Bull Terriër",3],[16,"American Staffordshire Terriër",3],
-  [17,"West Highland White Terriër",3],[18,"Bull Terriër",3,["bullterrier"]],[19,"Yorkshire Terriër",3],
+  [14,"Jack Russel Terriër",3],[15,"Staffordshire Bull Terriër",3],[16,"American Staffordshire Terriër",3],
+  [17,"West Highland White Terriër",3],[18,"Bull Terriër",3],[19,"Yorkshire Terriër",3],
   [20,"Dashond langhaar",4],[21,"Dashond ruwhaar",4],[22,"Dashond korthaar",4],
-  [23,"Siberian Husky",5],[24,"Akita",5],[25,"Samojeed",5],[26,"Dwergkeeshond",5],[27,"Chow Chow",5,["chowchow"]],[28,"Kleine keeshond",5],
+  [23,"Siberian Husky",5],[24,"Akita",5],[25,"Samojeed",5],[26,"Dwergkeeshond",5],[27,"Chow Chow",5],[28,"Kleine keeshond",5],
   [29,"Beagle",6],[30,"Dalmatische Hond",6],[31,"Rhodesian Ridgeback",6],
   [32,"Weimaraner langhaar",7],[33,"Heidewachtel",7],[34,"Duitse Staande Hond langhaar",7],[35,"Stabijhoun",7],
   [36,"Weimaraner korthaar",7],[37,"Duitse Staande Hond ruwhaar",7],[38,"Duitse Staande Hond korthaar",7],
   [39,"Golden Retriever",8],[40,"Labrador Retriever",8],[41,"Engelse Cocker Spaniel",8],[42,"Nova Scotia Duck Tolling Retriever",8],
-  [43,"Poedel (grote)",9,["grote poedel"]],[44,"Chihuahua (langhaar)",9],[45,"Poedel (dwerg)",9,["dwergpoedel"]],[46,"Poedel (midden)",9,["middenpoedel"]],
-  [47,"Shih Tzu",9,["shihtzu"]],[48,"Franse Bulldog",9],[49,"Maltezer",9],[50,"Chihuahua (korthaar)",9],
+  [43,"Poedel (grote)",9],[44,"Chihuahua (langhaar)",9],[45,"Poedel (dwerg)",9],[46,"Poedel (midden)",9],
+  [47,"Shih Tzu",9],[48,"Franse Bulldog",9],[49,"Maltezer",9],[50,"Chihuahua (korthaar)",9],
   [51,"Greyhound",10],[52,"Whippet",10],[53,"Afghaanse Windhond",10]
-].map(([id,name,g,alias])=>({id,name,g,alias:alias||[]}));
-const BY = Object.fromEntries(DOGS.map(d=>[d.id,d]));
-const KEY = "hondenrassen-v1";
+].map(([id,name,g])=>({id,name,g,imgs:["img/"+id+".jpg"]}));
+
+const CATS = [
+  [1,"Perzische Langhaar (Pers)",1,"pers",3,"Platte, korte snuit; ronde kop; kleine oren ver uit elkaar"],
+  [2,"Heilige Birmaan",2,"birmaan",3,"Colourpoint met witte sokjes; blauwe ogen"],
+  [3,"Ragdoll",2,"ragdoll",4,"Groot en stevig; point, bicolor of sokjes; blauwe ogen"],
+  [4,"Maine Coon",2,"mainecoon",4,"Grootste kattenras; lynxpluimpjes op de oren; vierkante snuit"],
+  [5,"Noorse Boskat",2,"boskat",2,"Pluimpjes op de oren; driehoekige kop; manen rond de nek"],
+  [6,"Somali",2,"somali",2,"Ticking: minstens drie stroken op elk haar; amandelvormige ogen"],
+  [7,"Turkse Van",2,"turksevan",3,"Krijtwit met gekleurde aftekening op de kop"],
+  [8,"Bengaal",3,"bengaal",2,"Westers; gevlekt of gemarmerd patroon; dikke staart"],
+  [9,"Britse korthaar",3,"brits",3,"Westers; ronde kop met volle wangen; heel dichte vacht"],
+  [10,"Europese korthaar",3,"europees",4,"Westers; de huis-tuin-en-keukenkat"],
+  [11,"Siamees",3,"siamees",4,"Oosters; driehoekige kop met grote oren; blauwe ogen"],
+  [12,"Abessijn",3,"abessijn",2,"Oosters; geticked; grote oren; lange slanke poten"],
+  [13,"Sphynx",4,"sphynx",3,"Geen vacht, donzig haar; geen snorharen; grote kegelvormige oren"]
+].map(([id,name,g,f,n,tip])=>({id,name,g,tip,imgs:Array.from({length:n},(_,i)=>`img/katten/${f}-${i+1}.jpg`)}));
+
+const COLOURS = [
+  [1,"Schildpad (tortie)",1,["schildpad"],"Zwart en rood in mozaïekpatroon; meestal poezen"],
+  [2,"Lapjeskat (tortie met wit)",1,["lapjes"],"Schildpad met wit; meestal poezen",[17]],
+  [3,"Blauw",2,["blauw","katten/brits-1"],"Verdund zwart: minder kleurstof in de haren"],
+  [4,"Lilac",2,["lilac"],"Verdunde kleur"],
+  [5,"Crème",2,["creme"],"Verdund rood"],
+  [6,"Geticked (tabby ticked)",3,["ticked","katten/abessijn-2"],"Elke haar heeft stroken kleur"],
+  [7,"Gestreept (tabby mackerel)",3,["mackerel"],"Smalle strepen, als een makreel"],
+  [8,"Gemarmerd (tabby blotched)",3,["blotched","katten/bengaal-2"],"Brede, gedraaide vlekken"],
+  [9,"Gevlekt (tabby spotted)",3,["spotted"],"Losse vlekken"],
+  [10,"Shaded",4,["shaded"],"Haren voor een deel gekleurd"],
+  [11,"Smoked",4,["smoked"],"Haren grotendeels gekleurd, lichte basis"],
+  [12,"Chinchilla",4,["chinchilla"],"Alleen de puntjes van de haren gekleurd"],
+  [13,"Sealpoint",5,["sealpoint","katten/siamees-2"],"Donkerbruine points: staart, poten, oren, gezicht"],
+  [14,"Bluepoint",5,["bluepoint"],"Blauwgrijze points"],
+  [15,"Lilacpoint",5,["lilacpoint"],"Lichte grijsroze points"],
+  [16,"Bicolor",6,["bicolor-1","bicolor-2","bicolor-3"],"Wit met één andere kleur of patroon"],
+  [17,"Tricolor",6,["tricolor"],"Wit, rood en zwart (of verdund)",[2]]
+].map(([id,name,g,f,tip,excl])=>({id,name,g,tip,excl:excl||[],imgs:f.map(x=>x.includes("/")?`img/${x}.jpg`:`img/kleuren/${x}.jpg`)}));
+
+const RM="Hoe heet het mannetje?", RV="Hoe heet het vrouwtje?", RJ="Hoe heet een jong?", RC="Hoe heet een gecastreerd mannetje?";
+const NAMES = [
+  // 1 knaagdieren en konijn
+  [1,"Konijn",RM,"Rammelaar"],[1,"Konijn",RV,"Voedster"],[1,"Konijn",RJ,"Lamprei"],
+  [1,"Cavia",RM,"Beertje"],[1,"Cavia",RV,"Zeugje"],[1,"Cavia",RJ,"Jonge cavia"],[1,"Cavia",RC,"Borgje"],
+  [1,"Rat",RJ,"Ritten"],
+  [1,"Muis","Kaal en jong: welk stadium?","Pinky"],[1,"Muis","Licht behaard, ogen en oren dicht: welk stadium?","Fuzzy"],
+  [1,"Muis","Behaard, ogen en oren open: welk stadium?","Springer"],[1,"Muis","Op de helft van volwassen: welk stadium?","Halfwas"],
+  // 2 landbouw- en parkdieren
+  [2,"Geit",RM,"Bok"],[2,"Geit",RV,"Geit"],[2,"Geit",RJ,"Geitenlam"],[2,"Geit",RC,"Hamel"],
+  [2,"Schaap",RM,"Ram"],[2,"Schaap",RV,"Ooi"],[2,"Schaap",RJ,"Lam"],[2,"Schaap",RC,"Hamel"],
+  [2,"Varken",RM,"Beer"],[2,"Varken",RV,"Zeug"],[2,"Varken",RJ,"Big"],[2,"Varken",RC,"Borg"],
+  [2,"Rund",RM,"Stier"],[2,"Rund",RV,"Koe"],[2,"Rund","Hoe heet een jong van 0–6 maanden?","Kalf"],
+  [2,"Rund","Hoe heet een jong van 6–18 maanden?","Pink"],[2,"Rund","Hoe heet een drachtige pink?","Vaars"],[2,"Rund",RC,"Os"],
+  // 3 paardachtigen en overig
+  [3,"Paard",RM,"Hengst"],[3,"Paard",RV,"Merrie"],[3,"Paard",RJ,"Veulen"],[3,"Paard",RC,"Ruin"],
+  [3,"Ezel",RM,"Hengst"],[3,"Ezel",RV,"Merrie"],[3,"Ezel",RJ,"Veulen"],[3,"Ezel",RC,"Oen"],
+  [3,"Alpaca",RM,"Macho (hengst)"],[3,"Alpaca",RV,"Hembra (merrie)"],[3,"Alpaca",RJ,"Cria (veulen)"],
+  [3,"Hert",RM,"Hert"],[3,"Hert",RV,"Hinde"],[3,"Hert",RJ,"Kalf"],
+  [3,"Ree",RM,"Bok"],[3,"Ree",RV,"Geit"],[3,"Ree",RJ,"Reekalf"],
+  // 4 carnivoren
+  [4,"Hond",RM,"Reu"],[4,"Hond",RV,"Teef"],[4,"Hond",RJ,"Pup"],
+  [4,"Kat",RM,"Kater"],[4,"Kat",RV,"Poes"],[4,"Kat",RJ,"Kitten"],
+  [4,"Fret",RM,"Ram"],[4,"Fret",RV,"Moertje"],[4,"Fret",RJ,"Pup"],
+  // 5 vogels
+  [5,"Kip",RM,"Haan"],[5,"Kip",RV,"Hen"],[5,"Kip",RJ,"Kuiken"],[5,"Kip",RC,"Kapoen"],
+  [5,"Gans",RM,"Gent"],[5,"Gans",RV,"Gans"],[5,"Gans",RJ,"Ganzenkuiken"],
+  [5,"Wilde eend",RM,"Woerd"],[5,"Wilde eend",RV,"Eend (of vrouw)"],[5,"Wilde eend",RJ,"Pul (of kuiken)"],
+  [5,"Fazant",RM,"Fazanthaan"],[5,"Fazant",RV,"Fazanthen"],[5,"Fazant",RJ,"Kuiken"],
+  [5,"Kwartel",RM,"Haantje"],[5,"Kwartel",RV,"Hennetje"],[5,"Kwartel",RJ,"Kuiken"],
+  [5,"Kalkoen",RM,"Haan"],[5,"Kalkoen",RV,"Hen"],[5,"Kalkoen",RJ,"Kuiken"],
+  [5,"Pauw",RM,"Pauwhaan"],[5,"Pauw",RV,"Pauwhen"],[5,"Pauw",RJ,"Kuiken"],
+  [5,"Duif",RM,"Doffer"],[5,"Duif",RV,"Duivin"],[5,"Duif",RJ,"Pieper"],
+  [5,"Zangvogels en kromsnavels",RM,"Man"],[5,"Zangvogels en kromsnavels",RV,"Pop"],[5,"Zangvogels en kromsnavels",RJ,"Jong"]
+].map(([g,animal,role,name],i)=>({id:i+1,g,animal,role,name}));
+
+const SUBJECTS = {
+  honden:{tab:"Honden", title:"Hondenrassen", key:"hondenrassen-v1", doc:"voortgang", items:DOGS, q:"Welk ras?", alt:"Foto van een hond",
+    word:"rasgroep", heading:"Oefenen per rasgroep",
+    groups:{1:"Herdershonden en veedrijvers",2:"Pinschers en Schnauzers, Molossers en Sennenhonden",3:"Terriërs",4:"Dashonden",5:"Spitsen en oertypen",
+            6:"Lopende honden en zweethonden",7:"Voorstaande honden",8:"Retrievers, waterhonden en spaniels",9:"Gezelschapshonden",10:"Windhonden"},
+    groupLine:(d,G)=>"Groep "+d.g+" · "+G[d.g]},
+  katten:{tab:"Katten", title:"Kattenrassen", key:"kattenrassen-v1", doc:"voortgang-katten", items:CATS, q:"Welk ras?", alt:"Foto van een kat",
+    word:"vachtsoort", heading:"Oefenen per vachtsoort",
+    groups:{1:"Langhaar",2:"Halflanghaar",3:"Korthaar",4:"Bijzondere haarstructuur"},
+    groupLine:(d,G)=>G[d.g]+" · "+d.tip},
+  kleuren:{tab:"Vachtkleur", title:"Vachtkleuren kat", key:"vachtkleuren-v1", doc:"voortgang-vachtkleuren", items:COLOURS, q:"Welke vachtkleur?", alt:"Foto van een kat",
+    word:"soort", heading:"Oefenen per soort vachtkleur",
+    groups:{1:"Basis",2:"Verdund",3:"Patroon (tabby)",4:"Teruggedrongen",5:"Points",6:"Bi- en tricolor"},
+    groupLine:(d,G)=>G[d.g]+" · "+d.tip},
+  namen:{tab:"Naamgeving", title:"Naamgeving dieren", key:"naamgeving-v1", doc:"voortgang-naamgeving", items:NAMES, q:"Kies het goede woord", text:true,
+    word:"diergroep", heading:"Oefenen per diergroep",
+    groups:{1:"Knaagdieren en konijn",2:"Landbouw- en parkdieren",3:"Paardachtigen en overig",4:"Carnivoren",5:"Vogels"},
+    groupLine:(d,G)=>d.animal+" · "+d.role.replace(/^Hoe heet /,"").replace(/\?$/,"")}
+};
+const ORDER = ["honden","katten","kleuren","namen"];
+const VAK_KEY = "leren-vak";
+
+/* ================= toestand ================= */
+
+let vak = "honden";
+try { const v = localStorage.getItem(VAK_KEY); if(SUBJECTS[v]) vak = v; } catch(e) {}
+let V = SUBJECTS[vak], BY = {}, GIDS = [];
 const MODES = ["beide","ras","groep"];
 
 const $ = s => document.getElementById(s);
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
 const emptyProg = () => ({learned:{}, needs:{}, miss:{}, queue:[], round:{n:0, firstOk:0}});
-function fresh(){ return {v:1, t:0, mode:"ras", input:"kiezen", groups:[1,2,3,4,5,6,7,8,9,10], prog:{beide:emptyProg(), ras:emptyProg(), groep:emptyProg()}}; }
+function fresh(){ return {v:1, t:0, mode:"ras", input:"kiezen", groups:GIDS.slice(), prog:{beide:emptyProg(), ras:emptyProg(), groep:emptyProg()}}; }
 function sane(s){
   const f = fresh();
   if(!s || typeof s!=="object" || s.v!==1) return f;
   const out = {...f, ...s, prog:{...f.prog}};
   for(const m of MODES){ const p = (s.prog||{})[m]||{}; out.prog[m] = {...emptyProg(), ...p, round:{...emptyProg().round, ...(p.round||{})}}; out.prog[m].queue = (out.prog[m].queue||[]).filter(id=>BY[id]); }
   out.mode="ras";
-  out.groups = (Array.isArray(out.groups)?out.groups:f.groups).filter(g=>GROUPS[g]);
+  out.groups = (Array.isArray(out.groups)?out.groups:f.groups).filter(g=>V.groups[g]);
   return out;
 }
-
-let S = fresh();
-try { const raw = localStorage.getItem(KEY); if(raw) S = sane(JSON.parse(raw)); } catch(e) {}
+function load(){
+  V = SUBJECTS[vak];
+  BY = Object.fromEntries(V.items.map(d=>[d.id,d]));
+  GIDS = Object.keys(V.groups).map(Number);
+  let s = fresh();
+  try { const raw = localStorage.getItem(V.key); if(raw) s = sane(JSON.parse(raw)); } catch(e) {}
+  return s;
+}
+let S = load();
 
 /* ---- opslaan: direct in de browser, en bij een Claude-account ook in de cloud ---- */
-let cloud = null, cloudChain = Promise.resolve(), cloudTimer = null;
+let cloud = null, cloudChain = Promise.resolve(), cloudTimer = null, cloudGen = 0;
 function save(){
   S.t = Date.now();
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+  try { localStorage.setItem(V.key, JSON.stringify(S)); } catch(e) {}
   if(cloud){ clearTimeout(cloudTimer); cloudTimer = setTimeout(pushCloud, 700); }
 }
 function pushCloud(){
-  const snap = JSON.parse(JSON.stringify(S));
-  cloudChain = cloudChain.then(()=>cloud.set(snap)).catch(()=>{});
+  if(!cloud) return;
+  const ref = cloud, snap = JSON.parse(JSON.stringify(S));
+  cloudChain = cloudChain.then(()=>ref.set(snap)).catch(()=>{});
 }
-(async()=>{
+async function initCloud(){
+  const gen = ++cloudGen, mine = vak;
+  if(cloud){ clearTimeout(cloudTimer); pushCloud(); }
+  cloud = null;
   try{
     if(!window.claude || !window.claude.use) return;
     const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
     if(!db || !user) return;
     const id = await user.id();
     if(!id) return;
-    const ref = db.collection("data/users/"+id).doc("voortgang");
+    const ref = db.collection("data/users/"+id).doc(SUBJECTS[mine].doc);
     const snap = await Promise.race([ref.get(), new Promise((_,r)=>setTimeout(()=>r("timeout"),10000))]);
+    if(gen!==cloudGen || mine!==vak) return;
     cloud = ref;
     const remote = snap.exists ? sane(snap.data()) : null;
     if(remote && remote.t > S.t){
       S = remote;
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+      try { localStorage.setItem(V.key, JSON.stringify(S)); } catch(e) {}
       if(!$("view-menu").hidden) renderMenu();
-      else if(!$("view-quiz").hidden && res.ras===undefined) begin();
+      else if(!$("view-quiz").hidden && !answered) begin();
       else renderHeader();
     } else if(S.t > 0 && (!remote || S.t > remote.t)) { pushCloud(); }
-  }catch(e){ cloud = null; }
-})();
+  }catch(e){ if(gen===cloudGen) cloud = null; }
+}
 
 /* ---- helpers ---- */
-const P = () => S.prog[S.mode];
-const pool = () => DOGS.filter(d=>S.groups.includes(d.g));
+const P = () => S.prog.ras;
+const pool = () => V.items.filter(d=>S.groups.includes(d.g));
 const learnedIn = (list) => list.filter(d=>P().learned["h"+d.id]).length;
 
 function renderHeader(){
   const all = pool();
   const n = learnedIn(all);
+  $("brand-name").textContent = V.title;
+  document.title = V.title+" oefenen";
   $("count").innerHTML = "";
   const b = document.createElement("b"); b.textContent = n;
   $("count").append(b, " / "+all.length);
@@ -285,24 +383,46 @@ function show(view){
 }
 
 /* ---- menu ---- */
+function switchVak(k){
+  if(k===vak) return;
+  clearTimeout(advTimer);
+  if(cloud){ clearTimeout(cloudTimer); pushCloud(); }
+  vak = k;
+  try { localStorage.setItem(VAK_KEY, k); } catch(e) {}
+  S = load();
+  renderMenu();
+  initCloud();
+}
+function renderSubjects(){
+  const box = $("subjects"); box.innerHTML = "";
+  for(const k of ORDER){
+    const b = document.createElement("button"); b.type="button";
+    b.textContent = SUBJECTS[k].tab; b.setAttribute("aria-pressed", k===vak);
+    b.onclick = ()=>switchVak(k);
+    box.append(b);
+  }
+}
 function renderMenu(){
   show("menu");
+  renderSubjects();
+  $("menu-title").textContent = V.heading;
+  $("menu-step").textContent = "Vink de "+V.word+"en aan die je wilt oefenen.";
   const ul = $("groups"); ul.innerHTML = "";
-  for(const g of Object.keys(GROUPS).map(Number)){
-    const dogs = DOGS.filter(d=>d.g===g), n = dogs.filter(d=>P().learned["h"+d.id]).length;
+  for(const g of GIDS){
+    const items = V.items.filter(d=>d.g===g), n = items.filter(d=>P().learned["h"+d.id]).length;
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type="button"; b.className="g"; b.setAttribute("aria-pressed", S.groups.includes(g));
     b.innerHTML = '<span class="box"></span><span class="n"></span><span class="name"></span><span class="p"><span class="mini"><i></i></span><span class="c"></span></span>';
     b.querySelector(".n").textContent = g;
-    b.querySelector(".name").textContent = GROUPS[g];
-    b.querySelector(".c").textContent = n+"/"+dogs.length;
-    b.querySelector(".mini i").style.width = (n/dogs.length*100)+"%";
+    b.querySelector(".name").textContent = V.groups[g];
+    b.querySelector(".c").textContent = n+"/"+items.length;
+    b.querySelector(".mini i").style.width = (n/items.length*100)+"%";
     b.onclick = ()=>{ S.groups = S.groups.includes(g) ? S.groups.filter(x=>x!==g) : [...S.groups,g].sort((a,b)=>a-b); save(); renderMenu(); };
     li.append(b); ul.append(li);
   }
-  $("all").textContent = S.groups.length===10 ? "Alles uitvinken" : "Alles aanvinken";
-  const busy = P().queue.some(id=>S.groups.includes(BY[id].g) && !P().learned["h"+id]);
+  $("all").textContent = S.groups.length===GIDS.length ? "Alles uitvinken" : "Alles aanvinken";
+  const busy = P().queue.some(id=>BY[id] && S.groups.includes(BY[id].g) && !P().learned["h"+id]);
   const left = pool().length - learnedIn(pool());
   $("start").textContent = !S.groups.length ? "Kies een groep" : busy ? "Verder" : left ? "Start" : "Alles gekend · opnieuw";
   $("start").disabled = !S.groups.length;
@@ -316,7 +436,7 @@ function resetArea(confirming){
     b.onclick = ()=>resetArea(true); a.append(b);
   } else {
     const w = document.createElement("div"); w.className="confirm";
-    const t = document.createElement("span"); t.textContent="Alle voortgang wissen?";
+    const t = document.createElement("span"); t.textContent="Voortgang "+V.title.toLowerCase()+" wissen?";
     const y = document.createElement("button"); y.type="button"; y.className="small danger"; y.textContent="Wissen";
     const n = document.createElement("button"); n.type="button"; n.className="small"; n.textContent="Nee";
     y.onclick = ()=>{ S.prog = fresh().prog; save(); renderMenu(); };
@@ -325,14 +445,14 @@ function resetArea(confirming){
   }
 }
 $("menu").onclick = ()=>renderMenu();
-$("all").onclick = ()=>{ S.groups = S.groups.length===10 ? [] : [1,2,3,4,5,6,7,8,9,10]; save(); renderMenu(); };
+$("all").onclick = ()=>{ S.groups = S.groups.length===GIDS.length ? [] : GIDS.slice(); save(); renderMenu(); };
 $("home").onclick = ()=>renderMenu();
 $("back").onclick = ()=>renderMenu();
 
 /* ---- oefenen ---- */
 function begin(){
   const p = P();
-  p.queue = p.queue.filter(id=>S.groups.includes(BY[id].g) && !p.learned["h"+id]);
+  p.queue = p.queue.filter(id=>BY[id] && S.groups.includes(BY[id].g) && !p.learned["h"+id]);
   const todo = pool().filter(d=>!p.learned["h"+d.id]);
   if(!todo.length){ for(const d of pool()){ delete p.learned["h"+d.id]; delete p.needs["h"+d.id]; } }
   if(!p.queue.length){
@@ -347,80 +467,71 @@ function begin(){
 $("start").onclick = begin;
 $("again").onclick = ()=>{ const p=P(); for(const d of pool()){ delete p.learned["h"+d.id]; delete p.needs["h"+d.id]; } p.queue=[]; begin(); };
 
-let cur = null, res = {}, advTimer = null;
+let cur = null, answered = false, advTimer = null;
 function nextCard(){
   clearTimeout(advTimer);
   const p = P();
   if(!p.queue.length){ return renderDone(); }
   show("quiz");
-  cur = BY[p.queue[0]]; res = {};
-  const left = p.queue.length;
-  $("left").textContent = "nog "+left;
-  $("img").src = "img/"+cur.id+".jpg";
-  $("img").alt = "Foto van een hond";
-  if(p.queue[1]) { const im=new Image(); im.src="img/"+p.queue[1]+".jpg"; }
+  cur = BY[p.queue[0]]; answered = false;
+  $("left").textContent = "nog "+p.queue.length;
+  if(V.text){
+    $("img").hidden = true; $("card").hidden = false;
+    $("card-animal").textContent = cur.animal;
+    $("card-role").textContent = cur.role;
+  } else {
+    $("card").hidden = true; $("img").hidden = false;
+    $("img").src = pick(cur.imgs);
+    $("img").alt = V.alt;
+    const nx = BY[p.queue[1]]; if(nx) for(const src of nx.imgs){ const im=new Image(); im.src=src; }
+  }
+  $("q-title").textContent = V.q;
   $("fb").hidden = true;
-  $("given").hidden = S.mode!=="groep";
-  $("given").textContent = cur.name;
-  $("q-ras").hidden = S.mode==="groep";
-  $("q-groep").hidden = true;
-  if(S.mode==="groep") showGroep();
-  else showRasChoice();
+  showChoices();
   renderHeader();
 }
-function showRasChoice(){
-  const same = shuffle(DOGS.filter(d=>d.g===cur.g && d.id!==cur.id)).slice(0,2);
-  const rest = shuffle(DOGS.filter(d=>d.id!==cur.id && !same.includes(d))).slice(0,3-same.length);
-  const opts = shuffle([cur,...same,...rest]);
-  const box = $("ras-opts"); box.innerHTML="";
+
+const norm = s => s.toLowerCase().replace(/[^a-zà-ÿ ]/g," ").replace(/\s+/g," ").trim();
+function clash(a,b){ const x=norm(a), y=norm(b); return x.includes(y) || y.includes(x); }
+function wrongOptions(){
+  if(V.text){
+    // zelfde dier (andere rol) en zelfde rol bij andere dieren; nooit iets dat op het goede woord lijkt
+    const seen = new Set([norm(cur.name)]), out = [];
+    const ok = d => { const k=norm(d.name); if(seen.has(k) || clash(d.name,cur.name)) return false; seen.add(k); return true; };
+    const same = shuffle(V.items.filter(d=>d.animal===cur.animal && d.id!==cur.id)).filter(ok).slice(0,2);
+    out.push(...same);
+    for(const d of shuffle(V.items.filter(d=>d.role===cur.role && d.animal!==cur.animal))){ if(out.length>=3) break; if(ok(d)) out.push(d); }
+    for(const d of shuffle(V.items)){ if(out.length>=3) break; if(d.id!==cur.id && ok(d)) out.push(d); }
+    return out;
+  }
+  const allowed = d => d.id!==cur.id && !(cur.excl||[]).includes(d.id) && !(d.excl||[]).includes(cur.id);
+  const same = shuffle(V.items.filter(d=>d.g===cur.g && allowed(d))).slice(0,2);
+  const rest = shuffle(V.items.filter(d=>allowed(d) && !same.includes(d))).slice(0,3-same.length);
+  return [...same,...rest];
+}
+function showChoices(){
+  const opts = shuffle([cur,...wrongOptions()]);
+  const box = $("opts"); box.innerHTML="";
   opts.forEach((d,i)=>{
     const b = document.createElement("button"); b.type="button"; b.className="opt"; b.dataset.id=d.id;
     const k=document.createElement("span"); k.className="k"; k.textContent=i+1;
     const t=document.createElement("span"); t.className="t"; t.textContent=d.name;
     b.append(k,t);
-    b.onclick = ()=>answerRas(d.id===cur.id, b);
+    b.onclick = ()=>answer(d.id===cur.id, b);
     box.append(b);
   });
 }
-function answerRas(ok, btn){
-  if(res.ras!==undefined) return;
-  for(const b of $("ras-opts").children){
+function answer(ok, btn){
+  if(answered) return;
+  answered = true;
+  for(const b of $("opts").children){
     b.disabled=true;
     if(+b.dataset.id===cur.id) b.classList.add("right");
     else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
   }
-  afterRas(ok);
+  finish(ok);
 }
-function afterRas(ok){
-  res.ras = ok;
-  if(S.mode==="beide") showGroep(); else finish();
-}
-function showGroep(){
-  $("q-groep").hidden=false;
-  const box=$("groep-opts"); box.innerHTML="";
-  for(const g of Object.keys(GROUPS).map(Number)){
-    const b=document.createElement("button"); b.type="button"; b.className="opt"; b.dataset.g=g;
-    const k=document.createElement("span"); k.className="k"; k.textContent=g===10?0:g;
-    const t=document.createElement("span"); t.className="t"; t.textContent="Groep "+g;
-    const sm=document.createElement("small"); sm.textContent=GROUPS[g]; t.append(sm);
-    b.append(k,t);
-    b.onclick=()=>answerGroep(g,b);
-    box.append(b);
-  }
-  if(S.mode==="beide") setTimeout(()=>$("q-groep").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"}),60);
-}
-function answerGroep(g,btn){
-  if(res.groep!==undefined) return;
-  for(const b of $("groep-opts").children){
-    b.disabled=true;
-    if(+b.dataset.g===cur.g) b.classList.add("right");
-    else if(b===btn) b.classList.add("wrong"); else b.classList.add("dim");
-  }
-  res.groep = g===cur.g;
-  finish();
-}
-function finish(){
-  const ok = (res.ras!==false) && (res.groep!==false);
+function finish(ok){
   const p = P(), k = "h"+cur.id;
   const at = p.queue.indexOf(cur.id); if(at>=0) p.queue.splice(at,1);
   p.round.n++;
@@ -436,7 +547,7 @@ function finish(){
   const fb=$("fb"); fb.hidden=false; fb.className="fb "+(ok?"ok":"no");
   $("fb-v").textContent = ok ? "Goed" : "Fout";
   $("fb-name").textContent = cur.name;
-  $("fb-group").textContent = "Groep "+cur.g+" · "+GROUPS[cur.g];
+  $("fb-group").textContent = V.groupLine(cur, V.groups);
   $("next").focus({preventScroll:true});
   fb.scrollIntoView({block:"nearest"});
   if(ok) advTimer = setTimeout(nextCard, 1300);
@@ -448,31 +559,29 @@ function renderDone(){
   const p = P();
   const r = p.round;
   $("done-stat").textContent = r.n ? `${r.firstOk} van ${pool().length} in één keer goed` : "";
-  const hard = Object.entries(p.miss).map(([k,v])=>[+k.slice(1),v]).filter(([id])=>S.groups.includes(BY[id].g)).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const hard = Object.entries(p.miss).map(([k,v])=>[+k.slice(1),v]).filter(([id])=>BY[id] && S.groups.includes(BY[id].g)).sort((a,b)=>b[1]-a[1]).slice(0,6);
   $("hard").hidden = !hard.length;
   const ul=$("hard-list"); ul.innerHTML="";
   for(const [id,n] of hard){
-    const li=document.createElement("li"); const im=document.createElement("img"); im.src="img/"+id+".jpg"; im.alt="";
-    const s=document.createElement("span"); s.textContent=BY[id].name+" · "+n+"×";
-    li.append(im,s); ul.append(li);
+    const d = BY[id], li=document.createElement("li");
+    if(!V.text){ const im=document.createElement("img"); im.src=d.imgs[0]; im.alt=""; li.append(im); }
+    const s=document.createElement("span");
+    s.textContent = (V.text ? d.animal+": "+d.name : d.name)+" · "+n+"×";
+    li.append(s); ul.append(li);
   }
   renderHeader();
 }
 
 document.addEventListener("keydown", e=>{
   if($("view-quiz").hidden) return;
-  if(e.target.tagName==="INPUT" && e.key!=="Enter") return;
   if(e.key==="Enter" && !$("fb").hidden){ e.preventDefault(); nextCard(); return; }
-  const n = e.key==="0" ? 10 : parseInt(e.key,10);
-  if(!n) return;
-  if(!$("q-groep").hidden && res.groep===undefined && (S.mode==="groep" || res.ras!==undefined)){
-    const b=$("groep-opts").children[n-1]; if(b) b.click();
-  } else if(!$("ras-opts").hidden && res.ras===undefined){
-    const b=$("ras-opts").children[n-1]; if(b) b.click();
-  }
+  const n = parseInt(e.key,10);
+  if(!n || answered) return;
+  const b=$("opts").children[n-1]; if(b) b.click();
 });
 
-if(S.groups.length) begin(); else renderMenu();
+renderMenu();
+initCloud();
 </script>
 
 </body>
